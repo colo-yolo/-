@@ -1,0 +1,23 @@
+services:
+  hologram-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: platform/hologram-co-creation:latest
+    container_name: hologram-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOLO_DATA_DIR: /app/.holo-data
+      COOKIE_SECURE: "true"
+    volumes:
+      - ./data:/app/.holo-data
+    ports:
+      - "127.0.0.1:3101:3000"
+    networks:
+      - hologram-net
+
+networks:
+  hologram-net:
+    name: hologram-net
